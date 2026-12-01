@@ -25,7 +25,7 @@ def build() -> None:
     output.mkdir(exist_ok=True)
     target = output / f"aquarius-{manifest['version']}.zip"
     files = sorted(path for path in COMPONENT.rglob("*") if path.is_file() and "__pycache__" not in path.parts and path.suffix != ".pyc")
-    files += [ROOT / "README.md", ROOT / "docs" / "protocol-notes.md", ROOT / "docs" / "testing-353.md", ROOT / "docs" / "scheduling.md", ROOT / "dashboards" / "aquarius.yaml"]
+    files += [ROOT / "README.md", ROOT / "LICENSE", ROOT / "CHANGELOG.md", ROOT / "docs" / "protocol-notes.md", ROOT / "docs" / "testing.md", ROOT / "docs" / "scheduling.md", ROOT / "dashboards" / "aquarius.yaml"]
     with zipfile.ZipFile(target, "w", zipfile.ZIP_DEFLATED) as archive:
         for path in files:
             archive.write(path, path.relative_to(ROOT).as_posix())

@@ -4,8 +4,9 @@
   "version": "0.3.3",
   "config_flow": true,
   "dependencies": ["automation", "config", "frontend", "http"],
-  "documentation": "https://hi-garden.ru/conn-btwifi",
+  "documentation": "https://github.com/ivanpost/Aquarius-HomeAssistant",
+  "issue_tracker": "https://github.com/ivanpost/Aquarius-HomeAssistant/issues",
   "iot_class": "cloud_push",
   "requirements": ["aiomqtt>=2.4.0,<3.0.0"],
-  "codeowners": []
+  "codeowners": ["@ivanpost"]
 }
