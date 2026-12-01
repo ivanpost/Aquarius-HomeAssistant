@@ -1,0 +1,20 @@
+alias: Блок света
+description: ""
+triggers:
+  - device_id: 81578b7461a2a374f157cd04c51c3347
+    domain: zha
+    type: remote_button_short_press
+    subtype: button
+    trigger: device
+conditions: []
+actions:
+  - action: input_boolean.toggle
+    target:
+      entity_id: input_boolean.blokirovka_sveta
+    data: {}
+  - action: switch.toggle
+    metadata: {}
+    target:
+      entity_id: switch.sonoff_window
+    data: {}
+mode: single

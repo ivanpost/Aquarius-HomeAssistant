@@ -1,0 +1,6 @@
+.test-deps/
+__pycache__/
+*.pyc
+.venv/
+.research/
+dist/

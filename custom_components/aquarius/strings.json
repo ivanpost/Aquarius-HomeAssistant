@@ -1,0 +1,160 @@
+{
+  "title": "Aquarius",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Connect Aquarius",
+        "menu_options": {
+          "standard": "Aquarius MQTT service",
+          "custom": "Custom MQTT broker"
+        }
+      },
+      "standard": {
+        "title": "Aquarius MQTT service",
+        "description": "Copy the controller number and MQTT password from Aquarius Ai → Wi-Fi settings. The controller must already be configured for Wi-Fi. An offline controller can be added if the broker accepts the credentials.",
+        "data": {
+          "controller_id": "Controller number (three hexadecimal digits)",
+          "password": "MQTT password",
+          "channel_count": "Number of channels",
+          "pressure_sensor_mode": "Pressure sensor"
+        }
+      },
+      "custom": {
+        "title": "Custom MQTT broker",
+        "description": "Use the MQTT connection settings of your controller. Leave the prefix empty to use NUMBER/. TLS applies to both brokers; both use the same credentials and port.",
+        "data": {
+          "controller_id": "Controller number",
+          "host": "MQTT broker",
+          "port": "Port",
+          "username": "Username",
+          "password": "Password",
+          "topic_prefix": "Topic prefix",
+          "ssl": "Verify TLS certificate",
+          "reserve_host": "Reserve broker (optional)",
+          "channel_count": "Number of channels",
+          "pressure_sensor_mode": "Pressure sensor"
+        }
+      },
+      "reconfigure": {
+        "title": "MQTT connection",
+        "data": {
+          "host": "MQTT broker",
+          "port": "Port",
+          "username": "Username",
+          "password": "Password",
+          "topic_prefix": "Topic prefix",
+          "ssl": "Verify TLS certificate",
+          "reserve_host": "Reserve broker (optional)",
+          "channel_count": "Number of channels"
+        }
+      }
+    },
+    "error": {
+      "invalid_controller_id": "Enter three hexadecimal digits, for example 297 or 21E.",
+      "invalid_settings": "Check the controller number, host and topic prefix. Wildcards are not allowed in the prefix.",
+      "invalid_auth": "The MQTT broker rejected authentication or subscription.",
+      "cannot_connect": "Could not connect to either MQTT broker. Check the connection settings and network."
+    },
+    "abort": {
+      "already_configured": "This controller has already been added.",
+      "reconfigure_successful": "The MQTT connection settings have been updated."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Aquarius options",
+        "description": "Choose the physical channel count and pump assignment. A pump channel is shown as an indicator and excluded from manual channel control. Restored per-channel durations take precedence over the default.",
+        "data": {
+          "channel_count": "Number of channels",
+          "default_minutes": "Initial manual duration (minutes)",
+          "pump_channel": "Dedicated pump output",
+          "pressure_sensor_mode": "Pressure sensor"
+        }
+      }
+    },
+    "error": {
+      "invalid_pump": "Output 10 requires a 10-channel model; output 31 requires a 30-channel model."
+    }
+  },
+  "selector": {
+    "pressure_sensor_mode": {
+      "options": {
+        "auto": "Automatic (reported by controller)",
+        "present": "Installed",
+        "absent": "Not installed"
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "temperature_1": {
+        "name": "Temperature 1"
+      },
+      "temperature_2": {
+        "name": "Temperature 2"
+      },
+      "pressure": {
+        "name": "Water pressure"
+      },
+      "flow": {
+        "name": "Water flow"
+      },
+      "moisture_1": {
+        "name": "Soil moisture 1"
+      },
+      "moisture_2": {
+        "name": "Soil moisture 2"
+      },
+      "voltage": {
+        "name": "Supply voltage"
+      },
+      "current": {
+        "name": "Valve current"
+      },
+      "alarm": {
+        "name": "Error code"
+      },
+      "clock": {
+        "name": "Controller clock"
+      },
+      "rssi": {
+        "name": "Wi-Fi signal"
+      },
+      "cycles": {
+        "name": "Processor cycles"
+      },
+      "avr_version": {
+        "name": "AVR firmware"
+      },
+      "esp_version": {
+        "name": "ESP firmware"
+      }
+    },
+    "binary_sensor": {
+      "online": {
+        "name": "Connection"
+      },
+      "rain": {
+        "name": "Rain"
+      },
+      "paused": {
+        "name": "Irrigation paused"
+      },
+      "problem": {
+        "name": "Controller error"
+      },
+      "pump": {
+        "name": "Pump"
+      }
+    },
+    "button": {
+      "stop_all": {
+        "name": "Stop all (pause 1 minute)"
+      },
+      "resume": {
+        "name": "Resume irrigation"
+      }
+    }
+  }
+}

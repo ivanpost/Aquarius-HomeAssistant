@@ -1,0 +1,126 @@
+ # Температура 1
+  - name: "Каб Стекло 21E"
+    state_topic: "21E/tele/Aquarius/SENSOR"
+    value_template: "{{ value_json['Sens'].Temp1 }}"
+    unit_of_measurement: "°C" 
+    availability:
+      - topic: "21E/tele/Aquarius/LWT"
+        payload_available: "1"
+        payload_not_available: "0"
+    device_class: temperature
+
+ # Температура 2
+  - name: "Каб Стол 21E"
+    state_topic: "21E/tele/Aquarius/SENSOR"
+    value_template: "{{ value_json['Sens'].Temp2 }}"
+    unit_of_measurement: "°C" 
+    availability:
+      - topic: "21E/tele/Aquarius/LWT"
+        payload_available: "1"
+        payload_not_available: "0"
+    device_class: temperature
+
+# Датчик дождя
+  - name: "21E Rain"
+    state_topic: "21E/tele/Aquarius/SENSOR"
+    value_template: "{{ value_json['Sens'].Rain }}"
+    availability:
+      - topic: "21E/tele/Aquarius/LWT"
+        payload_available: "1"
+        payload_not_available: "0"
+    device_class: water    
+
+# Давление воды в системе
+  - name: "21E WaterPrs"
+    state_topic: "21E/tele/Aquarius/SENSOR"
+    value_template: "{{ value_json['Sens'].Press/10 }}"
+    unit_of_measurement: "bar" 
+    availability:
+      - topic: "21E/tele/Aquarius/LWT"
+        payload_available: "1"
+        payload_not_available: "0"
+    device_class: pressure
+
+# Скорость потока воды
+  - name: "21E WaterSpd"
+    state_topic: "21E/tele/Aquarius/SENSOR"
+    value_template: "{{ value_json['Sens'].WSpd }}"
+    unit_of_measurement: "L/min" 
+    availability:
+      - topic: "21E/tele/Aquarius/LWT"
+        payload_available: "1"
+        payload_not_available: "0"
+    device_class: volume_flow_rate
+
+# Датчик влажности 1
+  - name: "21E Moisur1"
+    state_topic: "21E/tele/Aquarius/SENSOR"
+    value_template: "{{ value_json['Sens'].Ms1 }}"
+    unit_of_measurement: "%" 
+    availability:
+      - topic: "21E/tele/Aquarius/LWT"
+        payload_available: "1"
+        payload_not_available: "0"
+    device_class: moisture
+
+# Датчик влажности 2
+  - name: "21E Moisur2"
+    state_topic: "21E/tele/Aquarius/SENSOR"
+    value_template: "{{ value_json['Sens'].Ms2 }}"
+    unit_of_measurement: "%" 
+    availability:
+      - topic: "21E/tele/Aquarius/LWT"
+        payload_available: "1"
+        payload_not_available: "0"
+    device_class: moisture
+
+   # Пауза в поливе
+  - name: "21E Pause"
+    state_topic: "21E/tele/Aquarius/SENSOR"
+    value_template: "{{ value_json.Pau }}"
+    availability:
+      - topic: "21E/tele/Aquarius/LWT"
+        payload_available: "1"
+        payload_not_available: "0"
+    device_class: power
+
+# Ошибка в системе полива
+  - name: "21E Err"
+    state_topic: "21E/tele/Aquarius/SENSOR"
+    value_template: "{{ value_json.Alarm }}"
+    availability:
+      - topic: "21E/tele/Aquarius/LWT"
+        payload_available: "1"
+        payload_not_available: "0"
+
+# Уровень сигнала WiFi
+  - name: "21E RSSI"
+    state_topic: "21E/tele/Aquarius/PARAM"
+    value_template: "{{ value_json.RSSI }}"
+    unit_of_measurement: "dB" 
+    availability:
+      - topic: "21E/tele/Aquarius/LWT"
+        payload_available: "1"
+        payload_not_available: "0"
+    device_class: signal_strength
+
+# Время и день недели  
+  - name: "Время 21E"
+    state_topic: "21E/tele/Aquarius/SENSOR"
+    value_template: "{{ value_json.AvrTime }}"
+    availability:
+      - topic: "21E/tele/Aquarius/LWT"
+        payload_available: "1"
+        payload_not_available: "0"
+
+# Циклы процессора
+  - name: "Cycles 21E"
+    state_topic: "21E/tele/Aquarius/PARAM"
+    value_template: "{{ value_json.Cykl }}"
+    unit_of_measurement: "Hz" 
+    availability:
+      - topic: "21E/tele/Aquarius/LWT"
+        payload_available: "1"
+        payload_not_available: "0"
+    device_class: frequency
+

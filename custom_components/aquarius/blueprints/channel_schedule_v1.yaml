@@ -1,0 +1,63 @@
+blueprint:
+  name: Aquarius — расписание одного канала
+  description: >-
+    HA запускает один канал в выбранные дни на заданное число минут.
+    Отключение по таймеру выполняет Aquarius. Пропущенные старты не повторяются.
+    Для удобной настройки используйте вкладку «Расписание HA» панели Aquarius.
+  domain: automation
+  homeassistant:
+    min_version: "2025.12.0"
+  input:
+    channel_entity:
+      name: Канал Aquarius
+      selector:
+        entity:
+          filter:
+            - integration: aquarius
+              domain: switch
+    weekdays:
+      name: Дни недели
+      default: [mon, tue, wed, thu, fri, sat, sun]
+      selector:
+        select:
+          multiple: true
+          options:
+            - {value: mon, label: Понедельник}
+            - {value: tue, label: Вторник}
+            - {value: wed, label: Среда}
+            - {value: thu, label: Четверг}
+            - {value: fri, label: Пятница}
+            - {value: sat, label: Суббота}
+            - {value: sun, label: Воскресенье}
+    start_time:
+      name: Время начала (часовой пояс HA)
+      default: "06:00:00"
+      selector:
+        time:
+    minutes:
+      name: Длительность, мин
+      description: Собственное время программы, независимо от ручного времени канала.
+      default: 5
+      selector:
+        number:
+          min: 1
+          max: 999
+          step: 1
+          mode: box
+variables:
+  aquarius_schedule:
+    channel_entity: !input channel_entity
+    weekdays: !input weekdays
+    start_time: !input start_time
+    minutes: !input minutes
+triggers:
+  - trigger: time
+    at: !input start_time
+    weekday: !input weekdays
+actions:
+  - action: aquarius.run_program
+    data:
+      program_entity: "{{ this.entity_id }}"
+      scheduled_at: "{{ trigger.now.isoformat() if trigger.platform == 'time' else '' }}"
+mode: single
+max_exceeded: silent

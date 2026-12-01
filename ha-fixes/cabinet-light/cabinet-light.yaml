@@ -1,0 +1,107 @@
+alias: 'Управление светом: Кабинет'
+description: >-
+  Ночью включает свет по присутствию, выключает через 10 секунд отсутствия.
+  But_Shelf имеет приоритет: ручное включение до следующего нажатия,
+  ручное выключение до выхода из кабинета и нового входа.
+triggers:
+  - trigger: device
+    device_id: 81578b7461a2a374f157cd04c51c3347
+    domain: zha
+    type: remote_button_short_press
+    subtype: button
+    id: button
+  - trigger: state
+    entity_id: binary_sensor.hall_presence_c3_presence
+    to: 'on'
+    id: presence_on
+  - trigger: state
+    entity_id: binary_sensor.hall_presence_c3_presence
+    to: 'off'
+    for: '00:00:10'
+    id: presence_off
+  - trigger: state
+    entity_id: sun.sun
+    to: below_horizon
+    id: night
+  - trigger: homeassistant
+    event: start
+    id: startup
+conditions: []
+actions:
+  - choose:
+      - conditions:
+          - condition: trigger
+            id: button
+        sequence:
+          - condition: template
+            value_template: >-
+              {% set previous = as_timestamp(states('input_text.cabinet_button_last_event'), 0) %}
+              {{ as_timestamp(trigger.event.time_fired) - previous > 0.5 }}
+          - action: input_text.set_value
+            target:
+              entity_id: input_text.cabinet_button_last_event
+            data:
+              value: '{{ trigger.event.time_fired.isoformat() }}'
+          - variables:
+              manual_off: "{{ is_state('switch.sonoff_window', 'on') }}"
+          - action: input_boolean.turn_on
+            target:
+              entity_id: input_boolean.blokirovka_sveta
+          - action: switch.toggle
+            target:
+              entity_id: switch.sonoff_window
+          - if:
+              - condition: template
+                value_template: '{{ manual_off }}'
+              - condition: state
+                entity_id: binary_sensor.hall_presence_c3_presence
+                state: 'off'
+                for: '00:00:10'
+            then:
+              - action: input_boolean.turn_off
+                target:
+                  entity_id: input_boolean.blokirovka_sveta
+      - conditions:
+          - condition: trigger
+            id: presence_off
+        sequence:
+          - condition: or
+            conditions:
+              - condition: state
+                entity_id: input_boolean.blokirovka_sveta
+                state: 'off'
+              - condition: state
+                entity_id: switch.sonoff_window
+                state: 'off'
+          - action: switch.turn_off
+            target:
+              entity_id: switch.sonoff_window
+          - action: input_boolean.turn_off
+            target:
+              entity_id: input_boolean.blokirovka_sveta
+      - conditions:
+          - condition: trigger
+            id:
+              - presence_on
+              - night
+              - startup
+        sequence:
+          - condition: state
+            entity_id: input_boolean.blokirovka_sveta
+            state: 'off'
+          - condition: state
+            entity_id: sun.sun
+            state: below_horizon
+          - condition: state
+            entity_id: binary_sensor.hall_presence_c3_presence
+            state: 'on'
+          - condition: state
+            entity_id: switch.sonoff_window
+            state: 'off'
+          - action: switch.turn_on
+            target:
+              entity_id: switch.sonoff_window
+mode: queued
+max: 10
+trace:
+  stored_traces: 20

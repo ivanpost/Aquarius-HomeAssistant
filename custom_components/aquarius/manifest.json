@@ -1,0 +1,11 @@
+{
+  "domain": "aquarius",
+  "name": "Aquarius",
+  "version": "0.3.3",
+  "config_flow": true,
+  "dependencies": ["automation", "config", "frontend", "http"],
+  "documentation": "https://hi-garden.ru/conn-btwifi",
+  "iot_class": "cloud_push",
+  "requirements": ["aiomqtt>=2.4.0,<3.0.0"],
+  "codeowners": []
+}

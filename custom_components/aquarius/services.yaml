@@ -1,0 +1,44 @@
+start_channel:
+  name: Ручной запуск канала
+  description: Включает канал на 1–999 минут одной командой. Время отсчитывает Aquarius. Состояние приходит пассивно в SENSOR.Chn; запросов и повторов нет.
+  fields:
+    controller_id:
+      name: Номер контроллера
+      required: true
+      example: "297"
+      selector:
+        text:
+    channel:
+      name: Канал
+      required: true
+      selector:
+        number:
+          min: 1
+          max: 30
+          mode: box
+    minutes:
+      name: Минуты
+      required: true
+      selector:
+        number:
+          min: 1
+          max: 999
+          mode: box
+run_program:
+  name: Выполнить программу HA
+  description: >-
+    Внутреннее действие blueprint Aquarius. Выполняет только актуальный старт по
+    расписанию, сохраняет результат и не повторяет пропущенные команды.
+    Для ручного полива используйте aquarius.start_channel или переключатель канала.
+  fields:
+    program_entity:
+      name: Автоматизация программы
+      required: true
+      selector:
+        entity:
+          domain: automation
+    scheduled_at:
+      name: Время события расписания (ISO 8601)
+      required: true
+      selector:
+        text:
